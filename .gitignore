@@ -439,3 +439,9 @@ FodyWeavers.xsd
 
 # Local db files
 *.db
+
+# Project-specific
+.env.local
+*.local.env
+**/https/*.pfx
+Services/**/discountdb*

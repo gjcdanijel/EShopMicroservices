@@ -8,7 +8,13 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\..\src\Common\Common\Common.csproj" />
+      <ProjectReference Include="..\..\..\src\Common\Common.Messaging\Common.Messaging.csproj" />
       <ProjectReference Include="..\Ordering.Domain\Ordering.Domain.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.7" />
+      <PackageReference Include="Microsoft.FeatureManagement" Version="4.3.0" />
     </ItemGroup>
 
 </Project>

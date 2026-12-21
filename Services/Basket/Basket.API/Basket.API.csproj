@@ -9,7 +9,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\..\src\Common\Common\Common.csproj"/>
-        <ProjectReference Include="..\..\Discount.Grpc\GrpcService\GrpcService.csproj" />
+        <ProjectReference Include="..\..\..\src\Common\Common.Messaging\Common.Messaging.csproj"/>
     </ItemGroup>
 
     <ItemGroup>

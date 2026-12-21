@@ -3,6 +3,7 @@ using Basket.API.Models;
 using Carter;
 using Common.Behaviors;
 using Common.Exceptions.Handler;
+using Common.Messaging.MassTransit;
 using Discount.Grpc;
 using HealthChecks.UI.Client;
 using Marten;
@@ -53,6 +54,9 @@ builder.Services.AddGrpcClient<DiscountProtoService.DiscountProtoServiceClient>(
 
     return handler;
 });
+
+//Async Communication Services
+builder.Services.AddMessageBroker(builder.Configuration);
 
 //Cross-Cutting Services
 builder.Services.AddExceptionHandler<CustomExceptionHandler>();

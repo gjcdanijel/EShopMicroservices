@@ -2,31 +2,49 @@ version: '3.4'
 
 services:
   catalogdb:
-    image: postgres
+    image: postgres:17
   
   basketdb:
-    image: postgres
+    image: postgres:17
   
   distributedcache:
     image: redis
-    
+
+  orderdb:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+
+  messagebroker:
+    image: rabbitmq:management
+
   catalog.api:
     image: ${DOCKER_REGISTRY-}catalogapi
     build:
       context: ..
       dockerfile: Services/Catalog/Catalog.API/Dockerfile
-  
+
   basket.api:
     image: ${DOCKER_REGISTRY-}basketapi
     build:
       context: ..
       dockerfile: Services/Basket/Basket.API/Dockerfile
-      
+
   discount.grpc:
     image: ${DOCKER_REGISTRY-}discountgrpc
     build:
       context: ..
       dockerfile: Services/Discount.Grpc/GrpcService/Dockerfile
+
+  ordering.api:
+    image: ${DOCKER_REGISTRY-}orderingapi
+    build:
+      context: ..
+      dockerfile: Services/Ordering/Ordering.API/Dockerfile
+
+  yarpapigateway:
+    image: ${DOCKER_REGISTRY-}yarpapigateway
+    build:
+      context: ..
+      dockerfile: ApiGateways/YarpApiGateway/Dockerfile
 
 volumes:
   postgres_catalog:

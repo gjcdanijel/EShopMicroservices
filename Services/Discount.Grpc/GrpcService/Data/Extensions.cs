@@ -8,7 +8,7 @@ public static class Extensions
     {
         using var scope = app.ApplicationServices.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<DiscountContext>();
-        context.Database.MigrateAsync();
+        context.Database.Migrate();
 
         return app;
     }
