@@ -15,8 +15,8 @@ export default function Home() {
               The Art <br /> of Modern Living
             </h1>
             <p className="text-stone-300 max-w-sm">
-              Discover the new AURA collection. Designed to elevate every moment
-              in your kitchen.
+              Discover the new collection. Designed to elevate every moment in
+              your kitchen.
             </p>
             <Link
               to="/products"

@@ -16,7 +16,7 @@ export default function Navbar() {
     <header className="border-b border-stone-100 bg-paper">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
         <Link to="/" className="font-serif text-xl tracking-wide">
-          AURA
+          eCommerce
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 text-sm">
@@ -58,7 +58,7 @@ export default function Navbar() {
         <div className="fixed inset-0 z-50 bg-paper md:hidden">
           <div className="flex items-center justify-between px-6 py-5 border-b border-stone-100">
             <Link to="/" onClick={() => setOpen(false)} className="font-serif text-xl">
-              AURA
+              eCommerce
             </Link>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close">
               <X size={22} />
