@@ -1,15 +1,17 @@
 import { ShoppingBag } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+import { useAddToCart } from '@/hooks/useAddToCart'
 import { money } from '@/lib/format'
 import type { Product } from '@/types/product'
 
 type Props = {
   product: Product
-  onAdd?: (p: Product) => void
 }
 
-export default function ProductCard({ product, onAdd }: Props) {
+export default function ProductCard({ product }: Props) {
+  const addToCart = useAddToCart()
+
   return (
     <div className="group">
       <Link
@@ -32,16 +34,14 @@ export default function ProductCard({ product, onAdd }: Props) {
           </Link>
           <span className="text-sm text-stone-500">{money(product.price)}</span>
         </div>
-        {onAdd && (
-          <button
-            type="button"
-            onClick={() => onAdd(product)}
-            className="h-9 w-9 rounded-full bg-ink text-paper flex items-center justify-center hover:opacity-90"
-            aria-label={`Add ${product.name} to cart`}
-          >
-            <ShoppingBag size={16} />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => addToCart(product)}
+          className="h-9 w-9 rounded-full bg-ink text-paper flex items-center justify-center hover:opacity-90"
+          aria-label={`Add ${product.name} to cart`}
+        >
+          <ShoppingBag size={16} />
+        </button>
       </div>
     </div>
   )

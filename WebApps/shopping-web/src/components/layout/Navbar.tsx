@@ -2,6 +2,8 @@ import { Menu, Search, ShoppingBag, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
+import { useBasket } from '@/hooks/useBasket'
+
 const links = [
   { to: '/products', label: 'Shop' },
   { to: '/about', label: 'About us' },
@@ -11,6 +13,8 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const { data: basket } = useBasket()
+  const count = basket?.items.length ?? 0
 
   return (
     <header className="border-b border-stone-100 bg-paper">
@@ -41,7 +45,7 @@ export default function Navbar() {
           </button>
           <Link to="/cart" className="flex items-center gap-2 text-sm">
             <ShoppingBag size={20} />
-            <span className="hidden sm:inline">Cart (0)</span>
+            <span className="hidden sm:inline">Cart ({count})</span>
           </Link>
           <button
             type="button"

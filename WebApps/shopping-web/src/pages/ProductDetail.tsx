@@ -1,13 +1,16 @@
 import { ChevronLeft, ShoppingBag } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import ProductSpecs from '@/components/product/ProductSpecs'
+import { useAddToCart } from '@/hooks/useAddToCart'
 import { useProduct } from '@/hooks/useProducts'
 import { money } from '@/lib/format'
 
 export default function ProductDetail() {
   const { id } = useParams()
   const { data: product, isLoading, isError } = useProduct(id)
+  const addToCart = useAddToCart()
+  const navigate = useNavigate()
 
   if (isLoading) return <p className="text-stone-500">Loading…</p>
   if (isError || !product)
@@ -45,8 +48,11 @@ export default function ProductDetail() {
 
         <button
           type="button"
-          disabled
-          className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-ink text-paper py-3 opacity-50 cursor-not-allowed"
+          onClick={async () => {
+            await addToCart(product)
+            navigate('/cart')
+          }}
+          className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-full bg-ink text-paper py-3 hover:opacity-90"
         >
           <ShoppingBag size={16} />
           Add to cart
