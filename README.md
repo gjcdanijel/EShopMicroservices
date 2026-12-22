@@ -38,6 +38,7 @@ The implementation is based on Mehmet Ozkaya's *EShopMicroservices* Udemy course
 | `Discount.Grpc` | Coupon lookup over gRPC | EF Core on SQLite | gRPC server |
 | `Ordering.API` | Order lifecycle; consumes checkout events | EF Core on SQL Server, MassTransit | Clean Architecture + DDD + CQRS |
 | `YarpApiGateway` | HTTP ingress; path-prefix routing | YARP | Reverse proxy, fixed-window rate limiting |
+| `shopping-web` | React SPA client | Vite, React 19, TypeScript, Tailwind, TanStack Query | Nginx reverse proxy to gateway |
 
 ### Shared building blocks
 
@@ -103,7 +104,8 @@ curl http://localhost:6004/catalog-service/products
 
 | Endpoint | URL | Notes |
 |---|---|---|
-| API Gateway (HTTP) | `http://localhost:6004` | Primary entry point |
+| Shopping Web (React) | `http://localhost:6005` | SPA client, proxies `/api/*` to the gateway |
+| API Gateway (HTTP) | `http://localhost:6004` | Primary entry point for the backend |
 | Catalog API | `http://localhost:6000`, `https://localhost:6060` | Direct, bypassing the gateway |
 | Basket API | random (see `docker compose ps`), `https://localhost:6061` | HTTP port is intentionally random |
 | Discount gRPC | `http://localhost:6002`, `https://localhost:6062` | gRPC only; no REST surface |
@@ -255,6 +257,8 @@ EShop/
 │       ├── Ordering.Application/
 │       ├── Ordering.Domain/
 │       └── Ordering.Infrastructure/
+├── WebApps/
+│   └── shopping-web/            # React SPA — see WebApps/shopping-web/README.md
 └── src/
     ├── Common/
     │   ├── Common/              # CQRS, behaviors, pagination, exceptions

@@ -137,3 +137,9 @@ services:
       - ordering.api
     ports:
       - "6004:8080"
+
+  shopping.web:
+    depends_on:
+      - yarpapigateway
+    ports:
+      - "6005:80"
