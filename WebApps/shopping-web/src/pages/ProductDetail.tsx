@@ -2,6 +2,7 @@ import { ChevronLeft, ShoppingBag } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import ProductSpecs from '@/components/product/ProductSpecs'
+import Spinner from '@/components/ui/Spinner'
 import { useAddToCart } from '@/hooks/useAddToCart'
 import { useProduct } from '@/hooks/useProducts'
 import { money } from '@/lib/format'
@@ -12,9 +13,16 @@ export default function ProductDetail() {
   const addToCart = useAddToCart()
   const navigate = useNavigate()
 
-  if (isLoading) return <p className="text-stone-500">Loading…</p>
+  if (isLoading) return <Spinner />
   if (isError || !product)
-    return <p className="text-stone-500">Product not found.</p>
+    return (
+      <div className="py-16 text-center space-y-3">
+        <h1 className="font-serif text-2xl">Product not found</h1>
+        <Link to="/products" className="inline-block text-sm underline">
+          Back to products
+        </Link>
+      </div>
+    )
 
   const thumbs = Array.from({ length: 3 })
   const image = `/images/products/${product.imageFile}`

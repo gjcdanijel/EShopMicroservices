@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 
 import Sidebar from '@/components/layout/Sidebar'
 import ProductCard from '@/components/product/ProductCard'
+import Spinner from '@/components/ui/Spinner'
 import { useProducts } from '@/hooks/useProducts'
 
 export default function ProductList() {
@@ -30,7 +31,7 @@ export default function ProductList() {
       </div>
 
       <div>
-        {isLoading && <p className="text-stone-500">Loading…</p>}
+        {isLoading && <Spinner />}
         {isError && <p className="text-stone-500">Could not load products.</p>}
         {data && filtered.length === 0 && (
           <p className="text-stone-500">No products in this category.</p>

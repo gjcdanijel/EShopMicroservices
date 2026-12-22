@@ -1,6 +1,7 @@
 import { PackageOpen } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+import Spinner from '@/components/ui/Spinner'
 import { useOrders } from '@/hooks/useOrders'
 import { money } from '@/lib/format'
 import type { Order, OrderStatus } from '@/types/order'
@@ -18,7 +19,7 @@ const orderTotal = (o: Order) =>
 export default function OrderList() {
   const { data: orders, isLoading, isError } = useOrders()
 
-  if (isLoading) return <p className="text-stone-500">Loading…</p>
+  if (isLoading) return <Spinner />
   if (isError)
     return <p className="text-stone-500">Could not load orders.</p>
 

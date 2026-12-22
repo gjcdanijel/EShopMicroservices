@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 
 import CartItem from '@/components/cart/CartItem'
 import CartSummary from '@/components/cart/CartSummary'
+import Spinner from '@/components/ui/Spinner'
 import { useBasket, useStoreBasket } from '@/hooks/useBasket'
 import { removeItem } from '@/lib/basket'
 
@@ -10,7 +11,8 @@ export default function Cart() {
   const { data: cart, isLoading } = useBasket()
   const store = useStoreBasket()
 
-  if (isLoading) return <p className="text-stone-500">Loading…</p>
+  if (isLoading) return <Spinner />
+
   if (!cart) return null
 
   if (cart.items.length === 0) {

@@ -6,9 +6,7 @@ import { useBasket } from '@/hooks/useBasket'
 
 const links = [
   { to: '/products', label: 'Shop' },
-  { to: '/about', label: 'About us' },
-  { to: '/blog', label: 'Blog' },
-  { to: '/contact', label: 'Contact us' },
+  { to: '/orders', label: 'Orders' },
 ]
 
 export default function Navbar() {
