@@ -2,7 +2,7 @@
 
 A reference e-commerce backend implemented as a set of independently deployable .NET 10 microservices. The solution models the complete browse → cart → checkout → order lifecycle and demonstrates several architectural styles side by side (Vertical Slice, Clean Architecture + DDD, CQRS, gRPC, event-driven messaging).
 
-The implementation is based on Mehmet Ozkaya's *EShopMicroservices* Udemy course, ported to .NET 10 and extended with Linux-friendly Docker configuration, HTTPS development certificates, and a feature flag for integration-event publication.
+Targets .NET 10 with Linux-friendly Docker configuration, HTTPS development certificates, and a feature flag for integration-event publication.
 
 ---
 
