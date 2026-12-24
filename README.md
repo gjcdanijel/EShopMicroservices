@@ -1,4 +1,4 @@
-# EShopMicroservices
+# Korpify
 
 A reference e-commerce backend implemented as a set of independently deployable .NET 10 microservices. The solution models the complete browse → cart → checkout → order lifecycle and demonstrates several architectural styles side by side (Vertical Slice, Clean Architecture + DDD, CQRS, gRPC, event-driven messaging).
 
@@ -185,7 +185,7 @@ When set to `true` on `ordering.api`, `OrderCreatedEventHandler` publishes the c
 
 ```bash
 cd src
-dotnet build eshop.sln
+dotnet build korpify.sln
 ```
 
 ### Run a single service locally (without Docker)
@@ -245,7 +245,7 @@ Inspect the queue in the RabbitMQ UI (`http://localhost:15672`, `guest/guest`). 
 ## Repository layout
 
 ```
-EShop/
+Korpify/
 ├── ApiGateways/
 │   └── YarpApiGateway/
 ├── Services/
@@ -265,7 +265,7 @@ EShop/
     │   └── Common.Messaging/    # MassTransit + integration events
     ├── docker-compose.yml
     ├── docker-compose.override.yml
-    └── eshop.sln
+    └── korpify.sln
 ```
 
 ---
