@@ -1,6 +1,6 @@
 # shopping-web
 
-React frontend za ECommerceMicroservices. Pokriva browse proizvoda, cart, checkout i pregled narudžbi kroz YARP API gateway.
+React frontend za Korpify. Pokriva browse proizvoda, cart, checkout i pregled narudžbi kroz YARP API gateway.
 
 ## Stack
 
